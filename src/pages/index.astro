@@ -1,0 +1,455 @@
+---
+import Base from '../layouts/Base.astro';
+import SectorLabel from '../components/SectorLabel.astro';
+
+const archiveSections = [
+  {
+    href: '/lore',
+    num: '01',
+    tag: 'Lore',
+    title: '剧情脉络',
+    desc: '巴别塔的始末——从卡兹戴尔的理想，到罗德岛的火种。',
+  },
+  {
+    href: '/characters',
+    num: '02',
+    tag: 'Dossier',
+    title: '人物档案',
+    desc: '特蕾西娅、特雷西斯、博士、阿米娅……逐份建档。',
+  },
+  {
+    href: '/gallery',
+    num: '03',
+    tag: 'Gallery',
+    title: '美术图库',
+    desc: '活动美术与官方素材的收藏与索引。',
+  },
+  {
+    href: '/articles',
+    num: '04',
+    tag: 'Notes',
+    title: '文章手记',
+    desc: '剧情解析、考据与个人随笔。',
+  },
+];
+
+const coords = [
+  'COORD 42.17N 61.20E',
+  'ARCHIVE // 00',
+  'STATUS: PARTIAL',
+  'GRID: KAZDEL',
+];
+---
+
+<Base title="首页">
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: '巴别塔 · 明日方舟档案',
+      url: 'https://violet-eve-garden-v.github.io/',
+      description: '明日方舟「巴别塔」剧情同人档案站：剧情、人物、世界观与美术的非官方梳理。',
+      inLanguage: 'zh-CN',
+    })}
+  />
+  <section class="hero">
+    <div class="hero__slice" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <!-- 左：坐标侧栏 -->
+      <div class="hero__meta-col" aria-hidden="true">
+        {coords.map((c) => (
+          <span class="hero__coord">{c}</span>
+        ))}
+        <span class="hero__rail"></span>
+      </div>
+
+      <!-- 中：主文案 -->
+      <div class="hero__main">
+        <p class="hero__kick tech tech--red">PROJECT 04 — 巴别塔档案</p>
+        <h1 class="hero__title">
+          <span class="hero__cn">巴别塔</span>
+          <span class="hero__en">The Tower of Babel</span>
+        </h1>
+        <p class="hero__desc">
+          明日方舟「巴别塔」剧情同人档案站。在言语分崩离析之前，
+          我们试着把那段关于理想、抉择与坠落的故事——存档。
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="/lore">进入剧情脉络</a>
+          <a class="btn" href="/characters">浏览人物档案</a>
+        </div>
+        <div class="hero__system mono">
+          <span>SYSTEM ONLINE</span>
+          <span>SIGNAL 87%</span>
+          <span>ARCHIVE / 00</span>
+        </div>
+      </div>
+
+      <!-- 右：技术面板（特蕾西娅肖像档案） -->
+      <div class="hero__panel" aria-hidden="true">
+        <div class="hero__panel-scan"></div>
+        <div class="hero__tower">
+          <img
+            src="/images/theresa-hero.jpg"
+            alt=""
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+        <div class="hero__panel-caption mono">FIG. 01 — 特蕾西娅 · 档案</div>
+        <div class="hero__panel-scale"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section">
+    <SectorLabel index="01" text="档案分区" />
+    <div class="grid-cards grid-cards--stagger">
+      {archiveSections.map((s) => (
+        <a class="panel card" href={s.href}>
+          <span class="card__code mono">{s.tag} // {s.num}</span>
+          <h3 class="card__name">{s.title}</h3>
+          <p class="card__desc">{s.desc}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="container section section--tight">
+    <SectorLabel index="02" text="最新动态" />
+    <div class="panel log">
+      <div class="row">
+        <span class="row__key">08.13</span>
+        <span>首批人物档案已录入：特蕾西娅、特雷西斯、博士、阿米娅、凯尔希、阿斯卡纶、可露希尔。</span>
+      </div>
+      <div class="row">
+        <span class="row__key">08.13</span>
+        <span>剧情脉络 · 时间线已整理上线；文章与美术图库继续补全。</span>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    border-bottom: 1px solid var(--c-line);
+    overflow: hidden;
+    background-color: var(--c-paper-0);
+    background-image: url('/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* 纸色渐晕遮罩：压暗高光、保证左侧深色文字可读，底部淡出融入页面 */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+        180deg,
+        transparent 58%,
+        var(--c-paper-0) 100%
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--c-paper-0) 72%, transparent),
+        color-mix(in srgb, var(--c-paper-0) 36%, transparent) 48%,
+        color-mix(in srgb, var(--c-paper-0) 6%, transparent) 100%
+      );
+  }
+
+  /* 顶部斜切（编辑式对角切口） */
+  .hero__slice {
+    position: absolute;
+    top: -60px;
+    right: -40px;
+    width: 260px;
+    height: 1px;
+    background: var(--c-red-dim);
+    transform: rotate(-45deg);
+    opacity: 0.6;
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: 140px 1fr 320px;
+    gap: var(--s-6);
+    align-items: center;
+    padding-block: clamp(3rem, 8vh, 5.5rem);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* 左：坐标侧栏 */
+  .hero__meta-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    align-self: stretch;
+    justify-content: flex-start;
+    padding-top: 2px;
+    border-right: 1px solid var(--c-line);
+  }
+
+  .hero__coord {
+    font-family: var(--f-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.16em;
+    color: var(--c-text-3);
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+  }
+
+  .hero__rail {
+    flex: 1;
+    min-height: 40px;
+    margin-top: var(--s-2);
+    width: 2px;
+    background: linear-gradient(180deg, var(--c-red-dim), transparent);
+  }
+
+  /* 中：主文案 */
+  .hero__kick {
+    animation: flicker 8s infinite;
+  }
+
+  .hero__title {
+    margin-top: var(--s-4);
+    position: relative;
+    display: inline-block;
+  }
+
+  /* 瞄准十字（装饰） */
+  .hero__title::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    right: -40px;
+    width: 26px;
+    height: 26px;
+    border: 1px solid var(--c-red-dim);
+    border-radius: 50%;
+  }
+
+  /* 十字斜刻度线 */
+  .hero__title::after {
+    content: '';
+    position: absolute;
+    right: -27px;
+    top: -5px;
+    width: 1px;
+    height: 44px;
+    background: var(--c-red-dim);
+    transform: rotate(45deg);
+    opacity: 0.5;
+  }
+
+  .hero__cn {
+    display: block;
+    font-size: var(--fs-hero);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+  }
+
+  .hero__en {
+    display: block;
+    font-family: var(--f-display);
+    font-size: var(--fs-lg);
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--c-red);
+    margin-top: var(--s-3);
+  }
+
+  .hero__desc {
+    margin-top: var(--s-5);
+    max-width: 52ch;
+    color: var(--c-text-2);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+
+  .hero__system {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5) var(--s-6);
+    margin-top: var(--s-7);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--c-line);
+    color: var(--c-text-3);
+    font-size: var(--fs-label);
+    letter-spacing: 0.12em;
+  }
+
+  .hero__system span:first-child {
+    color: var(--c-red);
+    animation: flicker 6s infinite;
+  }
+
+  .hero__system span::before {
+    content: '● ';
+    color: var(--c-red-dim);
+    font-size: 0.7em;
+  }
+
+  /* 右：技术面板 */
+  .hero__panel {
+    position: relative;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-paper-2);
+    padding: var(--s-5) var(--s-4) var(--s-3);
+    align-self: stretch;
+    min-height: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    overflow: hidden;
+  }
+
+  .hero__panel::before,
+  .hero__panel::after {
+    content: '';
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+  }
+
+  .hero__panel::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid var(--c-red-dim);
+    border-left: 2px solid var(--c-red-dim);
+  }
+
+  .hero__panel::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid var(--c-red-dim);
+    border-right: 2px solid var(--c-red-dim);
+  }
+
+  .hero__panel-scan {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 2;
+    background: linear-gradient(90deg, transparent, var(--c-red), transparent);
+    opacity: 0.45;
+    animation: scanline 7s linear infinite;
+    pointer-events: none;
+  }
+
+  .hero__tower {
+    position: relative;
+    flex: 1;
+    min-height: 220px;
+    overflow: hidden;
+    background: var(--c-ink-0);
+  }
+
+  /* 特蕾西娅肖像：冷色调经滤镜向纸色/炭黑靠拢，整体压成档案双色调 */
+  .hero__tower img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: sepia(0.18) saturate(0.76) contrast(1.04);
+  }
+
+  .hero__tower::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--c-paper-0) 10%, transparent),
+      color-mix(in srgb, var(--c-ink-0) 18%, transparent)
+    );
+  }
+
+  .hero__panel-caption {
+    position: relative;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.16em;
+    color: var(--c-text-3);
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--c-line);
+  }
+
+  .hero__panel-scale {
+    position: relative;
+    height: 4px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--c-line-2) 0 2px,
+      transparent 2px 9px
+    );
+  }
+
+  /* 卡片交错（编辑式错位） */
+  .grid-cards--stagger {
+    row-gap: var(--s-5);
+  }
+
+  @media (min-width: 961px) {
+    .grid-cards--stagger > a:nth-child(even) {
+      transform: translateY(var(--s-5));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero__meta-col {
+      display: none;
+    }
+
+    .hero__panel {
+      min-height: 0;
+    }
+
+    .hero__tower {
+      min-height: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero__panel {
+      display: none;
+    }
+  }
+
+  .section {
+    padding-block: var(--s-8);
+  }
+
+  .section--tight {
+    padding-top: 0;
+  }
+
+  .log .row:last-child {
+    border-bottom: 0;
+  }
+
+  .log .row__key {
+    color: var(--c-red);
+  }
+</style>

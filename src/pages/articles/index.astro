@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { formatDate } from '../../utils/date';
+
+const articles = (await getCollection('articles'))
+  .filter((a) => !a.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<Base
+  title="文章手记"
+  description="关于明日方舟「巴别塔」的剧情解析、考据与随笔。"
+>
+  <PageHero index="04" title="文章手记" />
+  <div class="container section">
+    {articles.length === 0 ? (
+      <div class="panel">
+        <p>还没有文章。这里将收录剧情解析、考据与个人随笔。</p>
+      </div>
+    ) : (
+      <ul class="list">
+        {articles.map((a) => (
+          <li key={a.id}>
+            <a class="panel card" href={`/articles/${a.id}/`}>
+              <span class="card__code mono">
+                {a.data.category} · {formatDate(a.data.pubDate)}
+              </span>
+              <h3 class="card__name">{a.data.title}</h3>
+              {a.data.summary && <p class="card__desc">{a.data.summary}</p>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+</style>

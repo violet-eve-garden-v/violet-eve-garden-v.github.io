@@ -1,0 +1,215 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const characters = await getCollection('characters');
+  return characters
+    .filter((c) => !c.data.draft)
+    .map((c) => ({ params: { id: c.id }, props: { entry: c } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base
+  title={d.name}
+  description={`${d.name}（${d.title ?? d.faction}）—— 巴别塔同人档案。`}
+>
+  <div class="container section">
+    <a class="back mono" href="/characters">← 返回人物档案</a>
+
+    <div class="head">
+      <div class="panel head__info">
+        <p class="card__code mono">DOSSIER // {d.faction}</p>
+        <h1 class="head__name">{d.name}</h1>
+        {d.title && <p class="head__title">{d.title}</p>}
+        {d.alias && <p class="head__alias mono">ALIAS — {d.alias}</p>}
+        {d.tags.length > 0 && (
+          <ul class="head__tags">
+            {d.tags.map((t) => (
+              <li class="tag">{t}</li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      {d.image && (
+        <figure class="portrait">
+          <img
+            src={d.image}
+            alt={`${d.name} —— 官方立绘素材`}
+            width="560"
+            height="760"
+            loading="lazy"
+            onerror="this.closest('figure').style.display='none'"
+          />
+          <figcaption class="mono">
+            FIG. — {d.name} · 官方素材
+          </figcaption>
+        </figure>
+      )}
+    </div>
+
+    <div class="grid">
+      <div class="prose">
+        <Content />
+      </div>
+      <aside class="panel data">
+        <div class="row">
+          <span class="row__key">阵营</span>
+          <span>{d.faction}</span>
+        </div>
+        {d.race && (
+          <div class="row">
+            <span class="row__key">种族</span>
+            <span>{d.race}</span>
+          </div>
+        )}
+        {d.affiliation && (
+          <div class="row">
+            <span class="row__key">所属</span>
+            <span>{d.affiliation}</span>
+          </div>
+        )}
+        {d.appearance && (
+          <div class="row">
+            <span class="row__key">外貌</span>
+            <span>{d.appearance}</span>
+          </div>
+        )}
+        {d.quote && <blockquote class="data__quote">「{d.quote}」</blockquote>}
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-block: var(--s-8);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: var(--s-5);
+    color: var(--c-text-3);
+    letter-spacing: 0.12em;
+  }
+
+  .back:hover {
+    color: var(--c-red-hi);
+  }
+
+  /* 头部：信息 + 肖像（编辑式不对称） */
+  .head {
+    display: grid;
+    grid-template-columns: 1fr minmax(220px, 300px);
+    gap: var(--s-6);
+    align-items: start;
+    margin-bottom: var(--s-6);
+  }
+
+  @media (max-width: 720px) {
+    .head {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .head__info {
+    padding: var(--s-6);
+  }
+
+  .head__name {
+    margin-top: var(--s-3);
+    font-size: var(--fs-xl);
+  }
+
+  .head__title {
+    margin-top: var(--s-1);
+    color: var(--c-red);
+    font-weight: 600;
+  }
+
+  .head__alias {
+    margin-top: var(--s-2);
+    color: var(--c-text-3);
+    letter-spacing: 0.14em;
+  }
+
+  .head__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+    padding: 0;
+  }
+
+  /* 肖像框：去饱和 + 偏移红刻度框 */
+  .portrait {
+    position: relative;
+    margin: 0;
+    border: 1px solid var(--c-line-2);
+    background: var(--c-paper-1);
+  }
+
+  .portrait img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center top;
+    filter: saturate(0.82) contrast(1.03);
+    transition: filter var(--dur) var(--ease);
+  }
+
+  .portrait:hover img {
+    filter: saturate(1) contrast(1);
+  }
+
+  .portrait::before {
+    content: '';
+    position: absolute;
+    inset: 10px -10px -10px 10px;
+    border: 1px solid var(--c-red-dim);
+    pointer-events: none;
+  }
+
+  .portrait figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--s-2) var(--s-3);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--c-paper-0) 94%, transparent)
+    );
+    color: var(--c-text-2);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.16em;
+  }
+
+  .grid {
+    display: grid;
+    gap: var(--s-6);
+    grid-template-columns: 1.6fr 1fr;
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .data__quote {
+    margin-top: var(--s-4);
+    padding-left: var(--s-4);
+    border-left: 2px solid var(--c-red-dim);
+    color: var(--c-text-2);
+    font-style: italic;
+  }
+</style>

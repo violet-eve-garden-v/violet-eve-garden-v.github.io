@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CharacterCard from '../../components/CharacterCard.astro';
+
+const characters = (await getCollection('characters'))
+  .filter((c) => !c.data.draft)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<Base
+  title="人物档案"
+  description="明日方舟「巴别塔」相关人物的非官方档案。"
+>
+  <PageHero index="02" title="人物档案" />
+  <div class="container section">
+    {characters.length === 0 ? (
+      <div class="panel">
+        <p class="empty__title">档案暂未录入</p>
+        <p class="empty__desc">
+          计划收录：特蕾西娅、特雷西斯、博士、阿米娅、凯尔希、阿斯卡纶、可露希尔……
+        </p>
+      </div>
+    ) : (
+      <ul class="grid-cards">
+        {characters.map((c) => (
+          <li key={c.id}>
+            <CharacterCard entry={c} />
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+
+  .empty__title {
+    color: var(--c-red);
+    font-size: var(--fs-lg);
+  }
+
+  .empty__desc {
+    margin-top: var(--s-2);
+    color: var(--c-text-2);
+  }
+
+  .grid-cards li {
+    list-style: none;
+  }
+</style>

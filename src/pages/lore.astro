@@ -1,0 +1,139 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+const timeline = [
+  {
+    year: '898',
+    title: '卡兹戴尔毁灭战',
+    desc: '萨卡兹的家园遭到联军入侵。特蕾西娅与特雷西斯击退联军、并称「六英雄」；此后兄妹一为魔王、一为摄政王，双王并立。',
+  },
+  {
+    year: '1091',
+    title: '内战爆发',
+    desc: '巴别塔与卡兹戴尔军事委员会正式决裂、开战。博士被唤醒，出任巴别塔战地指挥官；幼年阿米娅被博士救下，后由特蕾西娅收养。',
+  },
+  {
+    year: '1093',
+    title: '罗德岛号抵达卡兹戴尔',
+    desc: 'W 等佣兵护送「罗德岛」号陆行舰进入卡兹戴尔，巴别塔以此为总部，推进移动城市建设与医疗、教育事业。',
+  },
+  {
+    year: '1094',
+    title: '坠落之夜',
+    desc: '博士与特雷西斯暗中交易并解除本舰防御；特蕾西娅被刺客「裹骸死士」刺杀。临终前，她将黑冠「文明的存续」托付给阿米娅，并抹去了博士的记忆。巴别塔就此覆灭。',
+  },
+  {
+    year: '1097',
+    title: '主线开始',
+    desc: '切尔诺伯格事件爆发，博士苏醒。巴别塔的残烬，以罗德岛之名继续前行。',
+  },
+];
+
+const themes = ['理想', '爱', '背叛', '牺牲', '黑白与殷红'];
+---
+
+<Base
+  title="剧情脉络"
+  description="明日方舟「巴别塔」剧情脉络梳理——从卡兹戴尔到罗德岛的非官方时间线。"
+>
+  <PageHero index="01" title="剧情脉络" />
+  <div class="container section">
+    <p class="lead">
+      「巴别塔」是《明日方舟》2024 年推出的 SideStory 活动，发生在主线之前：
+      以特蕾西娅与凯尔希为首的巴别塔组织，试图为卡兹戴尔寻找战争之外的另一条路；
+      而它在 1094 年的坠落，最终孕育了罗德岛。以下为基于公开资料整理的时间线（非官方梳理，仅供参考）。
+    </p>
+
+    <div class="timeline">
+      {timeline.map((t) => (
+        <div class="tl">
+          <span class="tl__year mono">{t.year}</span>
+          <h3 class="tl__title">{t.title}</h3>
+          <p class="tl__desc">{t.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="panel themes">
+      <span class="themes__label mono">主题词 //</span>
+      <ul class="themes__list">
+        {themes.map((t) => (
+          <li class="tag">{t}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+
+  .lead {
+    margin-bottom: var(--s-7);
+    color: var(--c-text-2);
+    max-width: 72ch;
+  }
+
+  .timeline {
+    border-left: 1px solid var(--c-line-2);
+    margin-left: 0.5rem;
+    padding-left: var(--s-6);
+    display: grid;
+    gap: var(--s-7);
+  }
+
+  .tl {
+    position: relative;
+  }
+
+  .tl::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--s-6) - 4px);
+    top: 0.45em;
+    width: 7px;
+    height: 7px;
+    background: var(--c-red);
+  }
+
+  .tl__year {
+    color: var(--c-red);
+    letter-spacing: 0.18em;
+  }
+
+  .tl__title {
+    margin-top: var(--s-1);
+    font-size: var(--fs-lg);
+  }
+
+  .tl__desc {
+    margin-top: var(--s-2);
+    color: var(--c-text-2);
+    max-width: 72ch;
+  }
+
+  .themes {
+    margin-top: var(--s-7);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .themes__label {
+    color: var(--c-red);
+    letter-spacing: 0.14em;
+  }
+
+  .themes__list {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    padding: 0;
+  }
+</style>

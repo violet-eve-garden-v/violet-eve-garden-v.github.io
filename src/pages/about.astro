@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+---
+
+<Base
+  title="关于"
+  description="关于巴别塔档案站：非官方同人声明与站点说明。"
+>
+  <PageHero index="05" title="关于" />
+  <div class="container section">
+    <div class="prose">
+      <p>
+        巴别塔，是《明日方舟》的同人资料站。这里整理「巴别塔」剧情相关的故事脉络、
+        人物档案、美术资料与个人手记，希望能成为这座塔的记录者与守塔人。
+      </p>
+
+      <h3>制作者</h3>
+      <p>
+        本站由 <strong>L.無</strong> 制作并维护。
+      </p>
+
+      <h3>声明</h3>
+      <p>
+        本站为非官方同人站点，与鹰角网络（Hypergryph）无任何关联。《明日方舟》
+        相关名称、角色形象与素材版权归鹰角网络所有。本站内容基于公开资料与个人理解整理，
+        可能存在错误，欢迎指正。
+      </p>
+
+      <h3>技术</h3>
+      <p>
+        本站使用 Astro 构建，静态托管于 GitHub Pages，无后端、无第三方追踪。
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+import '@fontsource-variable/noto-sans-sc';
+import '@fontsource-variable/oxanium';
+import '@fontsource-variable/jetbrains-mono';
+
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+import '../styles/header.css';
+import '../styles/footer.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = '巴别塔 —— 明日方舟「巴别塔」剧情同人档案站：剧情、人物、世界观与美术的非官方梳理。',
+} = Astro.props;
+
+const pageTitle =
+  title === '首页' ? '巴别塔 · 明日方舟档案' : `${title} · 巴别塔`;
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/hero-bg.jpg', Astro.site);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#eae5da" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={url} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="巴别塔" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={ogImage} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- 搜索引擎 -->
+    <meta name="robots" content="index, follow" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <Header />
+    <main
+      id="main"
+      class={Astro.url.pathname === '/' ? 'main--home' : 'main--content'}
+    >
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

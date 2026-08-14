@@ -1,0 +1,55 @@
+---
+import { navItems } from '../data/nav';
+import TowerMark from './TowerMark.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="hazard" aria-hidden="true"></div>
+
+  <div class="container footer__grid">
+    <div>
+      <div class="footer__logo">
+        <TowerMark class="footer__mark" />
+        <span class="footer__name">巴别塔</span>
+      </div>
+      <p class="footer__disc">
+        非官方同人资料站。本站与鹰角网络（Hypergryph）无任何关联；
+        《明日方舟》相关名称、角色与素材版权归鹰角网络所有。
+      </p>
+    </div>
+
+    <nav aria-label="页脚索引">
+      <span class="footer__label mono">索引 //</span>
+      <ul class="footer__list">
+        {navItems.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="footer__meta">
+      <p class="mono">SITE://巴别塔档案</p>
+      <p class="mono">© {year} 巴别塔 · 保留所有权利</p>
+      <p>
+        由
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer"
+          >Astro</a
+        >
+        构建 · 托管于 GitHub Pages
+      </p>
+      <p class="footer__credit">
+        制作者 // <b>L.無</b>
+      </p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container mono">
+      BABEL — 当言语在塔下分崩离析，我们仍以符号相认。
+    </div>
+  </div>
+</footer>

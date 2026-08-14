@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="404">
+  <div class="container page404">
+    <p class="page404__code mono">ERROR // 404</p>
+    <h1 class="page404__title">这座塔没有这一层</h1>
+    <p class="page404__desc">你寻找的档案不存在，或已被归档。</p>
+    <a class="btn" href="/">返回首页</a>
+  </div>
+</Base>
+
+<style>
+  .page404 {
+    padding-block: var(--s-8);
+    text-align: center;
+  }
+
+  .page404__code {
+    color: var(--c-red);
+    letter-spacing: 0.2em;
+  }
+
+  .page404__title {
+    margin-top: var(--s-4);
+    font-size: var(--fs-xl);
+  }
+
+  .page404__desc {
+    margin-top: var(--s-3);
+    color: var(--c-text-2);
+  }
+
+  .page404 .btn {
+    margin-top: var(--s-6);
+  }
+</style>

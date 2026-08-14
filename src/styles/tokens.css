@@ -1,0 +1,91 @@
+/* =========================================================
+   设计令牌 Design Tokens
+   主题：冷工业档案终端（Cold Industrial Archive Terminal）
+   —— 纸色基底 / 炭黑结构 / 暗红信号
+   对应巴别塔"白衣殷红"意象。
+   只改这里即可全局换肤。
+   命名：--c-* 颜色 / --f-* 字体 / --fs-* 字号 / --s-* 间距
+         / --r-* 圆角 / --e-* 动效
+   ========================================================= */
+
+:root {
+  /* ---------- 颜色 ---------- */
+  /* 纸色基底（暖白） */
+  --c-paper-0: #eae5da; /* 页面主背景 */
+  --c-paper-1: #e1dbcd; /* 次级表面 */
+  --c-paper-2: #f1ede3; /* 面板浅底 */
+  --c-paper-3: #d7cfbe; /* 深一档纸（按压 / 嵌入） */
+
+  /* 内容页背景：图1 右上角留白 + 暗红/碎玻璃（page-bg.jpg），冷灰白 */
+  --c-page: #e0dbd9;
+
+  /* 炭黑结构 */
+  --c-ink-0: #161616;
+  --c-ink-1: #232323;
+  --c-ink-2: #3a3a3a;
+
+  /* 文字 */
+  --c-text: #1b1b1b;
+  --c-text-2: #4f4b43;
+  --c-text-3: #8a8477;
+  --c-on-ink: #e9e5db; /* 深色块上的文字 */
+  --c-on-ink-dim: #9a9386; /* 深色块上的次要文字 */
+
+  /* 强调：暗红（信息信号，对应"殷红"） */
+  --c-red: #8a2f2f;
+  --c-red-hi: #b02e2e; /* 亮红：警示 / 激活 */
+  --c-red-dim: #bc938c; /* 柔和红：描边 / 弱强调 */
+
+  /* 次要强调：极少量紫红 */
+  --c-plum: #5c3a43;
+
+  /* 链接 */
+  --c-link: #2c2c2c;
+  --c-link-hover: var(--c-red);
+
+  /* 描边 */
+  --c-line: #c6beb0;
+  --c-line-2: #a49b89;
+
+  /* 纸 / 胶片噪点（用于 base.css 的 body::before） */
+  --c-grain-url: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+
+  /* ---------- 字体 ---------- */
+  --f-sans: 'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --f-display: 'Oxanium Variable', 'Oxanium', var(--f-sans); /* 拉丁标题 / HUD */
+  --f-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace,
+    'SF Mono', Menlo, monospace;
+
+  /* ---------- 字号（响应式） ---------- */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.4rem, 2.2vw + 0.8rem, 2rem);
+  --fs-hero: clamp(2.4rem, 6vw + 1rem, 4.25rem);
+  --fs-label: 0.72rem; /* HUD 标签 */
+
+  /* ---------- 间距 ---------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  /* ---------- 圆角：锐利 ---------- */
+  --r-xs: 0;
+  --r-sm: 1px;
+  --r-md: 2px;
+
+  /* ---------- 动效 ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 160ms;
+
+  /* ---------- 布局 ---------- */
+  --header-h: 64px;
+  --content-w: 1080px;
+}

@@ -1,0 +1,23 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+.astro/
+
+# 本地 Claude 配置
+.claude/
+
+# 美术源图（体积大且为官方原始素材，不入库）
+图1.png
+图2.jpg
+
+# 一次性生成脚本（依赖被排除的源图，无法在仓库内复现）
+_gen_bg.py
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log

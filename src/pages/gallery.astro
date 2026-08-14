@@ -1,0 +1,158 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+
+// 图库读取 public/images/gallery/ 下的图片文件（放入即显示，自动排序）
+const dir = path.join(process.cwd(), 'public', 'images', 'gallery');
+const exts = ['.jpg', '.jpeg', '.png', '.webp', '.gif'];
+
+let files: string[] = [];
+try {
+  files = fs
+    .readdirSync(dir)
+    .filter((f) => exts.includes(path.extname(f).toLowerCase()))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+} catch {
+  files = [];
+}
+
+const items = files.map((f, i) => ({
+  src: `/images/gallery/${f}`,
+  label: `FIG. ${String(i + 1).padStart(2, '0')} — 巴别塔 · 官方素材`,
+}));
+---
+
+<Base
+  title="美术图库"
+  description="明日方舟「巴别塔」官方美术素材的非商业收藏与索引。"
+>
+  <PageHero index="03" title="美术图库" />
+  <div class="container section">
+    <p class="lead">
+      收录「巴别塔」活动相关官方宣传图、剧情 CG 等美术素材，仅作非商业性展示与索引。
+    </p>
+
+    {items.length === 0 ? (
+      <div class="panel">
+        <p class="note">
+          图库暂未录入。素材将归档到
+          <code>public/images/gallery/</code>，放入图片即可自动显示。
+        </p>
+      </div>
+    ) : (
+      <div class="gallery">
+        {items.map((it, i) => (
+          <figure class="gallery__item">
+            <img
+              src={it.src}
+              alt={it.label}
+              loading="lazy"
+              decoding="async"
+              onerror="this.closest('figure').style.display='none'"
+            />
+            <figcaption class="mono">{it.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    )}
+
+    <div class="panel note">
+      <p>
+        版权提示：官方美术素材版权归鹰角网络（Hypergryph）所有，本站为完全个人非商业用途，
+        仅作学习与收藏展示。完整来源见
+        <a href="/images/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer"
+          >ATTRIBUTION.md</a
+        >；本站不会热链官方资源。
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .section {
+    padding-top: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+
+  .lead {
+    margin-bottom: var(--s-6);
+    color: var(--c-text-2);
+    max-width: 70ch;
+  }
+
+  .gallery {
+    display: grid;
+    gap: var(--s-4);
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    grid-auto-rows: 220px;
+    grid-auto-flow: dense;
+  }
+
+  .gallery__item {
+    position: relative;
+    margin: 0;
+    border: 1px solid var(--c-line);
+    background: var(--c-paper-1);
+    overflow: hidden;
+  }
+
+  /* 编辑式节奏：每隔一张拉高/拉宽 */
+  .gallery__item:nth-child(3n + 1) {
+    grid-row: span 2;
+  }
+
+  .gallery__item:nth-child(4n + 2) {
+    grid-column: span 2;
+  }
+
+  .gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.9) contrast(1.02);
+    transition: filter var(--dur) var(--ease),
+      transform 320ms var(--ease);
+  }
+
+  .gallery__item:hover img {
+    filter: saturate(1.05);
+    transform: scale(1.015);
+  }
+
+  .gallery__item figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: var(--s-2) var(--s-3);
+    background: linear-gradient(
+      180deg,
+      transparent,
+      color-mix(in srgb, var(--c-paper-0) 94%, transparent)
+    );
+    color: var(--c-text-2);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.16em;
+    pointer-events: none;
+  }
+
+  .note {
+    margin-top: var(--s-6);
+    font-size: var(--fs-sm);
+    color: var(--c-text-2);
+    max-width: 76ch;
+  }
+
+  .note p + p {
+    margin-top: var(--s-3);
+  }
+
+  .note code {
+    background: var(--c-paper-3);
+    border: 1px solid var(--c-line);
+    padding: 0.1em 0.4em;
+    border-radius: var(--r-sm);
+  }
+</style>

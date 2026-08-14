@@ -1,0 +1,13 @@
+---
+// 区块标题组件：带序号 + 标题 + 渐隐分隔线
+interface Props {
+  index?: string;
+  text: string;
+}
+const { index = '', text } = Astro.props;
+---
+
+<div class="sector">
+  {index && <span class="sector__index mono">// {index}</span>}
+  <h2 class="sector__title">{text}</h2>
+</div>

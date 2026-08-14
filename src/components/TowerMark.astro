@@ -1,0 +1,19 @@
+---
+// 塔形标识：站点的核心图形符号，可用 currentColor 着色
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <path
+    d="M6 56 H24 V44 H32 V34 H40 V26 H48 V18 H54"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="3.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <circle cx="56" cy="14" r="3.5" fill="currentColor" />
+</svg>

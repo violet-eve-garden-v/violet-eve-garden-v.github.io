@@ -1,0 +1,16 @@
+---
+// 页首横幅：图1左部（碎玻璃 / 人物剪影）做底，深色渐晕，标题落在上面
+// 样式见 components.css 的 .pagehero 区块
+interface Props {
+  index: string;
+  title: string;
+}
+const { index, title } = Astro.props;
+---
+
+<section class="pagehero">
+  <div class="container pagehero__inner">
+    <span class="pagehero__index mono">// {index}</span>
+    <h1 class="pagehero__title">{title}</h1>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+/* =========================================================
+   页脚：炭黑结构块 + 非官方声明 + 索引 + 元信息
+   ========================================================= */
+
+.footer {
+  margin-top: var(--s-8);
+  background: var(--c-ink-0);
+  color: var(--c-on-ink);
+  border-top: 1px solid var(--c-ink-2);
+}
+
+.footer__grid {
+  display: grid;
+  gap: var(--s-6);
+  grid-template-columns: 1.5fr 1fr 1fr;
+  padding-block: var(--s-7) var(--s-6);
+}
+
+@media (max-width: 720px) {
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.footer__mark {
+  width: 30px;
+  height: 30px;
+  color: var(--c-red-dim);
+}
+
+.footer__name {
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  color: var(--c-on-ink);
+}
+
+.footer__disc {
+  margin-top: var(--s-4);
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink-dim);
+  max-width: 44ch;
+}
+
+.footer__label {
+  color: var(--c-red-hi);
+  letter-spacing: 0.14em;
+}
+
+.footer__list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--s-3);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.footer__list a {
+  font-size: var(--fs-sm);
+  color: var(--c-on-ink-dim);
+}
+
+.footer__list a:hover {
+  color: var(--c-red-hi);
+}
+
+.footer__meta p {
+  font-size: var(--fs-xs);
+  color: var(--c-on-ink-dim);
+}
+
+.footer__meta p + p {
+  margin-top: var(--s-2);
+}
+
+.footer__credit {
+  margin-top: var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-ink-2);
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-on-ink-dim);
+}
+
+.footer__credit b {
+  color: var(--c-on-ink);
+  font-weight: 600;
+}
+
+.footer__bottom {
+  border-top: 1px solid var(--c-ink-2);
+  padding-block: var(--s-4);
+  font-size: var(--fs-xs);
+  color: var(--c-on-ink-dim);
+}

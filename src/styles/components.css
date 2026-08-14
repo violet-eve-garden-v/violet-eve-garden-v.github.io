@@ -1,0 +1,452 @@
+/* =========================================================
+   组件层：冷工业档案终端的可复用元件
+   ========================================================= */
+
+/* 版心 */
+.container {
+  width: min(var(--content-w), 100% - 2 * var(--s-4));
+  margin-inline: auto;
+}
+
+@media (min-width: 720px) {
+  .container {
+    width: min(var(--content-w), 100% - 2 * var(--s-6));
+  }
+}
+
+/* 等宽 / 数据字体 */
+.mono {
+  font-family: var(--f-mono);
+}
+
+/* 技术小标签（系统语言：英文大写 + 等宽） */
+.tech {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.tech--dim {
+  color: var(--c-text-3);
+}
+
+.tech--red {
+  color: var(--c-red);
+}
+
+/* 屏幕阅读器专用 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 跳转链接（无障碍） */
+.skip-link {
+  position: fixed;
+  top: -48px;
+  left: var(--s-4);
+  z-index: 100;
+  background: var(--c-ink-0);
+  color: var(--c-on-ink);
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: top var(--dur) var(--ease);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* 区块标题（带序号） */
+.sector {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.sector__index {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  color: var(--c-red);
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.sector__index::before {
+  content: '/';
+  margin-right: var(--s-1);
+  color: var(--c-text-3);
+}
+
+.sector__title {
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.sector::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--c-line-2), transparent);
+}
+
+/* 面板：锐角 + 角标括号 */
+.panel {
+  position: relative;
+  background: var(--c-paper-2);
+  border: 1px solid var(--c-line);
+  padding: var(--s-5);
+  transition: border-color var(--dur) var(--ease);
+}
+
+.panel::before,
+.panel::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--c-red-dim);
+  border-left: 2px solid var(--c-red-dim);
+}
+
+.panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--c-red-dim);
+  border-right: 2px solid var(--c-red-dim);
+}
+
+.panel:hover {
+  border-color: var(--c-line-2);
+}
+
+/* 警示斜纹（红） */
+.hazard {
+  height: 6px;
+  background: repeating-linear-gradient(
+    45deg,
+    var(--c-red) 0 8px,
+    var(--c-paper-0) 8px 16px
+  );
+  opacity: 0.8;
+}
+
+/* 标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  border: 1px solid var(--c-line-2);
+  padding: var(--s-1) var(--s-3);
+}
+
+.tag::before {
+  content: '▸';
+  color: var(--c-red);
+  font-size: 0.8em;
+}
+
+/* 工业按钮 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-ink-1);
+  border: 1px solid var(--c-ink-1);
+  padding: var(--s-3) var(--s-5);
+  background: transparent;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--c-red);
+  color: var(--c-red);
+  background: color-mix(in srgb, var(--c-red) 8%, transparent);
+}
+
+.btn--solid {
+  background: var(--c-ink-0);
+  border-color: var(--c-ink-0);
+  color: var(--c-on-ink);
+}
+
+.btn--solid:hover {
+  background: var(--c-red);
+  border-color: var(--c-red);
+  color: #fff;
+}
+
+/* 数据行 */
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-4);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.row__key {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  color: var(--c-text-3);
+  letter-spacing: 0.12em;
+  min-width: 6em;
+  flex-shrink: 0;
+}
+
+/* 卡片网格 */
+.grid-cards {
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+/* 卡片（面板链接） */
+.card {
+  display: block;
+  color: var(--c-text);
+}
+
+.card:hover {
+  color: var(--c-text);
+}
+
+.card__code {
+  font-family: var(--f-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.16em;
+  color: var(--c-text-3);
+  text-transform: uppercase;
+}
+
+.card__code::before {
+  content: '▲ ';
+  color: var(--c-red);
+  font-size: 0.8em;
+}
+
+.card__name {
+  margin-top: var(--s-3);
+  font-size: var(--fs-lg);
+  font-weight: 900;
+}
+
+.card__title {
+  margin-top: var(--s-1);
+  color: var(--c-red);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.card__desc {
+  margin-top: var(--s-2);
+  color: var(--c-text-2);
+  font-size: var(--fs-sm);
+}
+
+.card__quote {
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+  color: var(--c-text-2);
+  font-style: italic;
+}
+
+/* 纵向列表 */
+.list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-4);
+}
+
+/* 正文排版（应用于 Markdown 渲染内容） */
+.prose h2 {
+  margin-top: var(--s-7);
+  padding-bottom: var(--s-2);
+  font-size: var(--fs-xl);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.prose h3 {
+  margin-top: var(--s-6);
+  font-size: var(--fs-lg);
+}
+
+.prose p {
+  color: var(--c-text-2);
+}
+
+.prose strong {
+  color: var(--c-text);
+}
+
+.prose a {
+  color: var(--c-red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--c-red-hi);
+}
+
+.prose blockquote {
+  margin: var(--s-5) 0;
+  padding-left: var(--s-5);
+  border-left: 2px solid var(--c-red-dim);
+  color: var(--c-text-2);
+  font-style: italic;
+}
+
+.prose ul,
+.prose ol {
+  padding-left: var(--s-6);
+}
+
+.prose code {
+  background: var(--c-paper-3);
+  border: 1px solid var(--c-line);
+  padding: 0.1em 0.4em;
+  border-radius: var(--r-sm);
+}
+
+.prose img {
+  border: 1px solid var(--c-line);
+  margin-block: var(--s-5);
+}
+
+/* ---------- 动效：系统运行式 ---------- */
+
+/* 扫描线 */
+@keyframes scanline {
+  0% {
+    transform: translateY(-130%);
+  }
+  100% {
+    transform: translateY(130%);
+  }
+}
+
+/* 信号闪烁 */
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  10% {
+    opacity: 0.55;
+  }
+  14% {
+    opacity: 1;
+  }
+  32% {
+    opacity: 0.8;
+  }
+  36% {
+    opacity: 1;
+  }
+}
+
+/* 数据流动（斜线位移） */
+@keyframes ticker {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 48px 0;
+  }
+}
+
+/* 轻微故障位移 */
+@keyframes glitch-shift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+}
+
+/* =========================================================
+   页首横幅 PageHero —— 图1左部（碎玻璃 / 人物剪影）+ 深色渐晕
+   重心偏左；右侧 mask 淡出；底部融回纸色
+   ========================================================= */
+
+.pagehero {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(240px, 38vh, 400px);
+  display: flex;
+  align-items: center;
+  background-color: var(--c-ink-0);
+  background-image: linear-gradient(
+      180deg,
+      transparent 40%,
+      var(--c-page) 100%
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--c-ink-0) 52%, transparent),
+      color-mix(in srgb, var(--c-ink-0) 26%, transparent) 52%,
+      color-mix(in srgb, var(--c-ink-0) 2%, transparent)
+    ),
+    url('/images/hero-bg.jpg');
+  background-size: auto, auto, cover;
+  background-position: center, center, 0% 58%;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 46%,
+    transparent 78%
+  );
+  mask-image: linear-gradient(90deg, #000 0%, #000 46%, transparent 78%);
+}
+
+.pagehero__inner {
+  position: relative;
+  padding-block: clamp(2.5rem, 7vh, 4.5rem);
+}
+
+.pagehero__index {
+  color: var(--c-red-hi);
+  letter-spacing: 0.22em;
+}
+
+.pagehero__title {
+  margin-top: var(--s-3);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 3.6vw, 2.4rem);
+  color: var(--c-on-ink);
+  letter-spacing: 0.06em;
+}

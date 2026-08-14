@@ -1,0 +1,83 @@
+---
+import { navItems } from '../data/nav';
+import TowerMark from './TowerMark.astro';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header">
+  <div class="hudbar" aria-hidden="true">
+    <div class="hudbar__inner container">
+      <span>BABEL://档案终端</span>
+      <span>REV 0.2</span>
+      <span>SIGNAL 87%</span>
+    </div>
+  </div>
+
+  <div class="header__main container">
+    <a class="brand" href="/" aria-label="巴别塔 · 返回首页">
+      <TowerMark class="brand__mark" />
+      <span class="brand__text">
+        <span class="brand__name">巴别塔</span>
+        <span class="brand__sub">Babel Archive</span>
+      </span>
+    </a>
+
+    <button
+      id="nav-toggle"
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="打开导航菜单"
+    >
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+      <span class="nav-toggle__bar"></span>
+    </button>
+
+    <nav id="site-nav" class="nav" aria-label="主导航">
+      <ul class="nav__list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="nav__link"
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              <span class="nav__index">{item.index}</span>
+              <span class="nav__label">{item.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('nav--open', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // 点击菜单内链接后关闭移动菜单
+    nav.addEventListener('click', (e) => {
+      const target = e.target as HTMLElement;
+      if (target.closest('a')) setOpen(false);
+    });
+
+    // Esc 关闭
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+</script>
